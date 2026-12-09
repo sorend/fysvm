@@ -388,10 +388,12 @@ If you use `FuzzyRuleSVM` in published work, please cite:
   author  = {Davidsen, S. Atmakuri and Padmavathamma, M.},
   title   = {Faithful regularised classification over linguistic fuzzy rule activations},
   journal = {Iranian Journal of Fuzzy Systems},
-  year    = {2026},
+  volume  = {24},
+  number  = {1},
+  pages   = {167--187},
+  year    = {2027},
   doi     = {10.22111/ijfs.2026.56189.10009},
   url     = {https://doi.org/10.22111/ijfs.2026.56189.10009},
-  note    = {Accepted manuscript, available online 31 October 2026}
 }
 ```
 
