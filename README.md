@@ -193,6 +193,57 @@ violations = clf.fuzzy_violations(X_test, y_test)
 
 ---
 
+## Adapting a fitted rule classifier to a new instrument
+
+`fit_rule_edits` searches for a small correction to a fitted binary
+`FuzzyRuleSVM`. It can translate the low, medium and high anchors of one active
+feature together, change one active rule's weight, do both, or leave the model
+unchanged. A positive partition shift moves the anchors toward higher readings.
+
+```python
+from fysvm import fit_rule_edits
+
+result = fit_rule_edits(
+    source,
+    X_target_labeled,
+    y_target,
+    paired_source=X_reference_on_source,
+    paired_target=X_reference_on_target,
+    max_partition_shift=0.4,
+    max_weight_change=0.2,
+    edit_penalty=0.01,
+)
+predictions = result.estimator.predict(X_target_test)
+print(result.edit.to_dict())
+print(result.family_objectives)
+```
+
+Pair the reference rows by specimen ID before calling the function. Every array
+must use the original feature order and the same preprocessing fitted on source
+data. The paired rows need no labels, and the labeled target rows may be
+collected separately. Keep the final test rows separate from both. The partition
+bound is in the numeric units seen by the estimator and may be specified per
+input feature. Weight bounds are in margin units. For a weight-only fit, set
+`max_partition_shift=0` and omit both paired matrices.
+
+The objective adds mean squared hinge loss on target labels, mean squared
+disagreement between paired active rule firings, and a penalty for each edit.
+`alignment_weight` sets the contribution of the paired agreement term. Setting
+it to zero scores candidates using target labels and the penalty. The paired
+measurements still define the candidate translations. The fit reports the best
+candidate and objective in each available family. `ambiguous` flags a runner-up
+within `ambiguity_tolerance` of the selected objective. Treat these as fit scores.
+Choose the edit penalty against a tolerable rate of false edits on known unchanged
+runs when you have such data. Compare held-out predictions with the unchanged
+classifier and with the calibration you would ordinarily use.
+
+Use `apply_rule_edit(source, result.edit)` to replay the same revision. The source
+estimator stays intact, and the saved edit document can be restored with
+`RuleEdit.from_dict`. A translation can correct a sensor offset. The selected
+edit alone does not establish a physical cause.
+
+[Run the instrument transfer example](examples/transfer_rule_edits.py).
+
 ## The parameterisation problem
 
 `FuzzyRuleSVM` trains in raw rule activation space with a coefficient-space
