@@ -31,6 +31,8 @@ from fysvm.rule_svm import (
     SparseMaxMarginFuzzyRuleMachine,
 )
 
+from fysvm.transfer import RevisedFuzzyRuleSVM, RuleEdit, RuleEditFit, apply_rule_edit, fit_rule_edits
+
 __version__ = version("fysvm")
 
 __all__ = [
@@ -53,16 +55,21 @@ __all__ = [
     "OptimizationReport",
     "PreparedDataset",
     "QuotientAtomicFuzzySVM",
+    "RevisedFuzzyRuleSVM",
     "RuleAtom",
     "RuleCondition",
+    "RuleEdit",
+    "RuleEditFit",
     "SemanticEqualityCertificate",
     "SemanticMap",
     "SparseMaxMarginFuzzyRuleMachine",
     "__version__",
+    "apply_rule_edit",
     "build_semantic_map",
     "canonical_basis",
     "canonical_dimension",
     "certify_hull_equality",
+    "fit_rule_edits",
     "list_datasets",
     "load_dataset",
 ]
