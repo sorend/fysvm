@@ -455,7 +455,7 @@ If you use directional certificates, please also cite:
   author = {Davidsen, S. A. and Kumari, S. Surya},
   title  = {Shortest Linguistic Conditions for Guaranteed Directions in Fuzzy Rule Classifiers},
   year   = {2026},
-  note   = {Submitted}
+  note   = {Under review}
 }
 ```
 
@@ -466,6 +466,17 @@ If you use `CSRQClassifier`, please also cite:
   author = {Davidsen, S. A. and Padmavathamma, M.},
   title  = {Quotient-Invariant Max-Margin Training for Product Fuzzy Rule Classifiers},
   year   = {2026},
-  note   = {Under review}
+  note   = {Accepted}
+}
+```
+
+If you use `fit_rule_edit`, please also cite:
+
+```bibtex
+@misc{davidsen2026recoveringedits,
+  author = {Davidsen, S. A. and Sreedevi, E.},
+  title  = {Did the Word Change or Did the Rule Change? Recovering Edits in Linguistic Fuzzy Classifiers},
+  year   = {2026},
+  note   = {Submitted}
 }
 ```
